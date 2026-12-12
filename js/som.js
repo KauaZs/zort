@@ -58,7 +58,7 @@ const Som=(()=>{
   return{p,liga,mundos,nota:(f,d,v,tp,dest,f2)=>nota(f,d,v,tp,dest||master,f2),chiado,
     ambiente(id){parar();parar=()=>{};Object.assign(p,{tensao:0,perda:0,pressao:0});if(!ac)return;amb.gain.cancelScheduledValues(0);amb.gain.setValueAtTime(0,ac.currentTime);amb.gain.linearRampToValueAtTime(1,ac.currentTime+2.5);if(mundos[id])parar=mundos[id]({ac,amb,ruidoBuf,ganho})},
     silencio(seg){if(!ac)return;const t=ac.currentTime;amb.gain.cancelScheduledValues(t);amb.gain.setValueAtTime(0,t);amb.gain.setValueAtTime(0,t+seg);amb.gain.linearRampToValueAtTime(1,t+seg+3)},
-    letra(id){if(!ac)return;if(id==='medo')chiado(.05,.025,'bandpass',900+Math.random()*700);else if(id==='saudade')nota(880+Math.random()*90,.1,.008);else if(id==='guerra')chiado(.03,.03,'highpass',2600);else if(id==='farol')nota(1250,.025,.018,'square');else if(id==='baile')nota(660+Math.random()*260,.06,.035,'triangle');else nota(105,.07,.11,'square',master,50)},
+    letra(id){if(!ac)return;if(id==='medo')chiado(.05,.025,'bandpass',900+Math.random()*700);else if(id==='saudade')nota(880+Math.random()*90,.1,.008);else if(id==='guerra')chiado(.03,.03,'highpass',2600);else if(id==='farol')nota(1250,.025,.018,'square');else if(id==='baile')nota(660+Math.random()*260,.06,.035,'triangle');else if(id==='raiva')nota(105,.07,.11,'square',master,50);else nota(520+Math.random()*180,.08,.01,'triangle')},
     riscar(){chiado(.5,.35,'highpass',1800,5200);setTimeout(()=>chiado(.9,.12,'bandpass',900,300),260)},
     apagar(){chiado(.35,.3,'lowpass',1400,120);nota(44,2.2,.5,'sine',master,26)},
     golpe(){nota(95,.8,.9,'sine',master,28);chiado(.35,.5,'lowpass',900,90)},

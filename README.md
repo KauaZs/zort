@@ -2,7 +2,7 @@
 
 Histórias interativas em português em que o site sente a história junto com você: a luz, as letras, o som e até o jeito de escolher mudam conforme a emoção.
 
-**Jogue em https://kauazs.github.io/zort/** (use fone e deixe "Movimento ligado" no canto da tela)
+**Jogue em https://kauazs.github.io/zort/** (use fone e deixe "Animações ligadas" no canto da tela)
 
 | História | Emoção | Como se joga |
 |---|---|---|
@@ -12,6 +12,22 @@ Histórias interativas em português em que o site sente a história junto com v
 | Canal dezesseis | Solidão | Sintonizar uma voz no rádio e guiar um barco com a luz do farol |
 | O que Alba esqueceu | Saudade | Segurar uma palavra enquanto as outras caem |
 | Almoço de domingo | Raiva | Segurar o ar: quanto mais você junta, mais forte sai |
+
+## Poemas
+
+Na aba **Poemas**, cada verso chega sozinho, com letras, cores, cena e som reagindo à intensidade das palavras. No fim, o poema inteiro aparece para reler.
+
+| Poema | Poeta | A cena |
+|---|---|---|
+| Autopsicografia | Fernando Pessoa | Uma máscara que se parte e um trem de corda em volta do coração |
+| Mar Português | Fernando Pessoa | Um azulejo azul e branco que vira noite |
+| Tabacaria (trecho) | Álvaro de Campos | Um quarto cinza de onde saem todos os sonhos do mundo |
+| Amor é um fogo | Luís de Camões | Uma chama quente e uma fria que se procuram |
+| Fanatismo | Florbela Espanca | Um astro que cresce até ocupar o céu |
+| Versos íntimos | Augusto dos Anjos | Uma pantera que segue o seu olhar |
+| Ouvir estrelas | Olavo Bilac | Um céu que canta quando você passa a mão |
+
+Todos estão em domínio público. Os textos foram conferidos no Wikisource, com a ortografia atualizada.
 
 ## Rodar no seu computador
 
@@ -27,4 +43,5 @@ O formato está explicado no topo de `js/historias.js`. `js/farol.js` é um bom 
 | `js/som.js` | Sintetiza a trilha e os efeitos |
 | `js/cenas.js` | Desenha as três primeiras cenas |
 | `js/historias.js` | Três histórias e o guia do formato |
+| `js/poemas.js` | Os poemas, suas cenas e trilhas, e o guia das marcas de emoção |
 | `js/guerra.js`, `js/farol.js`, `js/baile.js` | Uma história completa em cada |
