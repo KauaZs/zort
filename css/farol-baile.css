@@ -1,0 +1,68 @@
+/* CANAL DEZESSEIS: verde de mar fundo, vermelho de farol */
+.p-farol{color:#eefaf5;background:#03262b}.p-farol strong{font-family:"Big Shoulders Display",sans-serif;font-weight:800;letter-spacing:0;line-height:.92}
+[data-mundo=farol]{--ink:#f0fbf6;--frio:#8fe6d3;--mudo:#f0fbf6;background:#03262b}
+[data-mundo=farol] .linha,[data-mundo=farol] .opcoes button{font-family:"Atkinson Hyperlegible",sans-serif;font-weight:400}
+[data-mundo=farol] .linha{font-size:calc(clamp(22px,2.6vw,34px)*var(--esc));line-height:1.35}
+[data-mundo=farol] .linha.fala{font-family:"Big Shoulders Display",sans-serif;font-style:normal;font-weight:600!important;font-size:calc(clamp(32px,4.2vw,56px)*var(--esc));line-height:1.05;color:#ffe9a6}
+[data-mundo=farol] .opcoes button{font-weight:700;font-size:clamp(19px,2vw,25px)}
+[data-mundo=farol] .fim{font-family:"Atkinson Hyperlegible",sans-serif}
+[data-mundo=farol] .fim h2{font-family:"Big Shoulders Display",sans-serif;font-weight:800;letter-spacing:0}
+[data-mundo=farol] #linhas,[data-mundo=baile] #linhas{margin-inline:0 auto;max-width:min(760px,50vw)}
+[data-mundo=farol] #seguir,[data-mundo=baile] #seguir{bottom:16px}
+[data-mundo=farol] #gesto,[data-mundo=baile] #gesto{padding-bottom:18px}
+[data-mundo=farol] .w{animation-name:sinal;animation-duration:.5s;animation-timing-function:steps(5)}
+@keyframes sinal{from{opacity:0;transform:skewX(-35deg)}60%{opacity:.4}}
+.linha.livro{background:#f3ead2;color:#17343a;font-family:"Courier Prime",monospace!important;font-weight:700!important;padding:.7em .9em;border-left:26px solid #d8382c;font-size:clamp(19px,2.1vw,27px)!important}
+.sem-sinal #cena{filter:grayscale(1) contrast(1.4)}
+.ruido{letter-spacing:.01em}
+.radio{width:min(560px,90vw);background:#0b3438;border:3px solid #58908a;border-radius:10px;padding:10px 18px 12px;display:grid;gap:2px}
+.visor{margin:0;font:700 21px/1.3 "Courier Prime",monospace;color:#ffe9a6;text-align:center;background:linear-gradient(90deg,#d8382c calc(var(--f,0)*100%),#03262b 0);font-variant-numeric:tabular-nums;border-radius:4px;padding:4px}
+#dial{appearance:none;-webkit-appearance:none;width:100%;height:56px;margin:0;background:repeating-linear-gradient(90deg,#9ccdc3 0 2px,transparent 2px 5%) center/100% 18px no-repeat;cursor:ew-resize;touch-action:none}
+#dial::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:50px;border-radius:5px;background:linear-gradient(90deg,#b3261c 45%,#fff 45% 55%,#d8382c 55%);border:0}
+#dial::-moz-range-thumb{width:30px;height:50px;border-radius:5px;background:linear-gradient(90deg,#b3261c 45%,#fff 45% 55%,#d8382c 55%);border:0}
+.mira{position:absolute;inset:0;width:100%;height:100%;cursor:none;touch-action:none;outline:0!important}
+
+/* CORREIO ELEGANTE: azul de noite de junho e bandeirinhas */
+.p-baile{color:#fff6e0;background:#101f6e}.p-baile strong{font-family:"Lilita One",sans-serif;font-weight:400;letter-spacing:0}
+[data-mundo=baile]{--ink:#fff6e0;--frio:#a9c6ff;--mudo:#fff6e0;background:#101f6e}
+[data-mundo=baile] .linha,[data-mundo=baile] .opcoes button{font-family:"Baloo 2",sans-serif;font-weight:600}
+[data-mundo=baile] .linha.fala,[data-mundo=baile] .linha.grande{font-family:"Lilita One",sans-serif;font-style:normal;font-weight:400!important;color:#ffd21f}
+[data-mundo=baile] .w{animation-name:pipoca;animation-duration:.55s;animation-timing-function:cubic-bezier(.2,1.7,.4,1)}
+@keyframes pipoca{from{opacity:0;transform:translateY(.7em) scale(.5) rotate(-9deg)}}
+[data-mundo=baile] .fim{font-family:"Baloo 2",sans-serif;font-weight:600}
+[data-mundo=baile] .fim h2{font-family:"Lilita One",sans-serif;font-weight:400;letter-spacing:0;color:#ffd21f}
+[data-mundo=baile] .opcoes button{transition:transform .25s cubic-bezier(.2,1.7,.4,1),padding .3s}
+[data-mundo=baile] #gesto .acao{background:#ffd21f;color:#2a0f14}
+.cordel{display:flex;flex-wrap:wrap;gap:10px;background:#fff6e0;padding:22px 20px;animation:entra .7s both;border:3px dashed #e8315d;outline:8px solid #fff6e0;margin:8px}
+.troca{font:400 clamp(23px,2.7vw,36px)/1.1 "Lilita One",sans-serif;color:#fff;background:#e8315d;padding:11px 15px;min-height:48px;text-align:left}
+.troca:nth-child(2){background:#1c6b45}.troca:nth-child(3){background:#2d5bd0}
+.tambor{position:absolute;left:50%;top:54%;width:150px;height:150px;margin:-75px;border-radius:50%;background:#ffd21f;color:#2a0f14;font:400 27px/1 "Lilita One",sans-serif;touch-action:none;outline:0!important}
+.tambor::before{content:"";position:absolute;inset:0;border-radius:50%;border:7px solid #fff6e0;transform:scale(calc(1 + var(--f,1)*1.1));opacity:calc(1 - var(--f,1)*.7)}
+.tambor.bom{animation:bom .28s}.tambor.ruim{animation:ruim .3s}
+@keyframes bom{40%{transform:scale(1.14);background:#35d07f}}
+@keyframes ruim{20%,60%{transform:translateX(-11px);background:#ff4f7b}40%,80%{transform:translateX(11px);background:#ff4f7b}}
+[data-mundo=baile] .conta-passos{font:400 clamp(38px,6vw,76px)/1 "Lilita One",sans-serif;color:#fff6e0}
+
+[data-mundo=baile] #texto{bottom:29vh}
+
+/* CAPA: galeria que anda de lado quando há mais histórias do que cabem */
+#capa header{top:0;left:0;right:0;height:60px;align-items:center;padding:0 clamp(18px,2.6vw,40px);background:#0b0f0d}
+#capa header p{margin-right:auto}
+#paineis{position:absolute;inset:60px 0 0;height:auto;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.painel{flex:1 0 clamp(270px,24vw,430px);transition:flex-basis .7s cubic-bezier(.2,.8,.2,1);scroll-snap-align:start}
+.painel:hover,.painel:focus-visible{flex-grow:1;flex-basis:clamp(310px,28vw,500px)}
+.painel .ficha{top:clamp(24px,6vh,60px)}
+#andar{position:absolute;z-index:4;right:22px;bottom:22px;display:flex;gap:8px}
+#andar button{width:52px;height:52px;background:#0b0f0d;color:#f1e8cf;display:grid;place-items:center}
+#andar button:disabled{opacity:.45;cursor:default}
+#andar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5}
+
+@media(max-width:700px){
+#paineis{overflow:hidden auto;scroll-snap-type:none}
+.painel,.painel:hover,.painel:focus-visible{flex:1 0 212px}
+.painel .ficha{top:18px}
+#andar{display:none}
+[data-mundo=farol] #linhas,[data-mundo=baile] #linhas{max-width:100%}
+[data-mundo=farol] #texto,[data-mundo=baile] #texto{top:56px;bottom:35vh}
+[data-mundo=baile] #texto{top:100px;bottom:30vh}
+}

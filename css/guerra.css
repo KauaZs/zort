@@ -1,0 +1,49 @@
+/* CARTA PARA HELENA: azul de neve no front, ocre e azul colonial em casa */
+.p-guerra{color:#f1f7fb;background:#0b1a2d}.p-guerra strong{font-family:"Vollkorn",serif;font-weight:500}
+[data-mundo=guerra]{--ink:#f1f7fb;--frio:#a5d4f5;--mudo:#f1f7fb;background:#0b1a2d}
+[data-mundo=guerra].casa{--ink:#33160d;--frio:#143f78;--mudo:#33160d;background:#f2cd8c}
+[data-mundo=guerra] .linha{font-family:"Vollkorn",serif;font-weight:420}
+[data-mundo=guerra] .fim{font-family:"Vollkorn",serif;font-weight:500}
+[data-mundo=guerra] #linhas{margin-inline:0 auto;max-width:min(760px,48vw)}
+[data-mundo=guerra] #texto{bottom:20vh}
+[data-mundo=guerra] .w{animation-name:neva;animation-duration:1.2s}
+@keyframes neva{from{opacity:0;transform:translateY(-.5em)}}
+[data-mundo=guerra] .linha.fala{font-family:"Caveat",cursive;font-style:normal;font-weight:600!important;font-size:calc(clamp(30px,3.9vw,50px)*var(--esc))}
+.linha.tele{font-family:"Courier Prime",monospace!important;font-weight:700!important;font-size:clamp(20px,2.2vw,28px)!important;background:#fbf3dc;color:#1f1510;padding:.8em 1em;border-top:10px solid #d9c48f}
+[data-mundo=guerra] .opcoes button{font-family:"Vollkorn",serif}
+[data-mundo=guerra] #seguir,[data-mundo=guerra] #gesto{color:#10263c}
+[data-mundo=guerra].casa #seguir,[data-mundo=guerra].casa #gesto{color:#fff0d2}
+[data-mundo=guerra] #seguir{bottom:16px}
+[data-mundo=guerra] #gesto{padding-bottom:18px}
+#gesto .acao{min-height:48px;padding:0 24px;font-size:17px;font-weight:600;background:#10263c;color:#fff}
+#gesto .acao:disabled{background:#51677b;cursor:not-allowed}
+.casa #gesto .acao{background:#fff0d2;color:#33160d}
+#veu.branco{background:#eef5f9}
+#veu.lento.on{transition-duration:2s}
+#veu.branco:not(.on){transition-duration:2.5s}
+
+[data-mundo=guerra]:not(.casa) .dica{background:#dfeaf1;padding:5px 12px}
+
+/* campo minado */
+.neve{position:absolute;transform:translate(-50%,-50%);width:min(27vw,230px);height:min(13vw,92px);border-radius:50%;background:#b9cfde;color:#10263c;box-shadow:inset 0 9px 0 #93b0c5,0 4px 0 #fff;font-size:16px;font-weight:600;touch-action:manipulation;transition:background .3s}
+.neve.ouve{background:#fff;animation:pulsa var(--bat,1s) infinite}
+@keyframes pulsa{0%,60%,100%{transform:translate(-50%,-50%)}15%{transform:translate(-50%,-50%) scale(calc(1 + var(--dor)*.13))}30%{transform:translate(-50%,-50%) scale(calc(1 - var(--dor)*.05))}}
+.conta-passos{position:absolute;left:0;right:0;top:22%;margin:0;text-align:center;font:500 clamp(28px,4vw,48px)/1.1 "Vollkorn",serif}
+
+/* a carta */
+.folha{background:#fff8e4;color:#2b1a3d;padding:clamp(16px,2vw,30px) clamp(18px,2.4vw,36px);font:600 clamp(24px,2.5vw,34px)/1.25 "Caveat",cursive;animation:entra 1s both;box-shadow:0 5px 0 #cdb98a}
+.folha p{margin:0 0 .25em}
+.folha button{display:block;width:100%;text-align:left;min-height:46px;padding:4px 0}
+.folha button:hover:not(.riscada){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.folha span{background-repeat:no-repeat;background-image:linear-gradient(#17101f,#17101f);background-size:0 88%;background-position:0 50%;transition:background-size .55s,color .4s .2s;padding:.04em .15em}
+.folha .riscada span{background-size:100% 88%;color:#17101f}
+.folha .oculta span{background-image:none;background-color:rgb(23 16 31/calc(1 - var(--p,0)*.88));color:#17101f;transition:none}
+.folha.luz{box-shadow:0 5px 0 #cdb98a,0 0 calc(var(--p,0)*90px) calc(var(--p,0)*24px) #fff3b8}
+
+@media(max-width:700px){
+#paineis{position:absolute;inset:60px 0 0;height:auto;padding-top:0;overflow-y:auto;scrollbar-width:none}
+.painel{flex:1 0 212px}
+[data-mundo=guerra] #linhas{max-width:100%}
+[data-mundo=guerra] #texto{top:56px;bottom:35vh}
+.neve{height:74px}
+}
