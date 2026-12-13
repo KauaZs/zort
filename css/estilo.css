@@ -182,3 +182,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #ar{width:108px;height:108px}
 }
 .calmo .l,.calmo .w,.calmo .tremor,.calmo #livro{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}
+
+/* logo no topo da capa */
+#capa h1{line-height:0}
+#capa h1 img{display:block;width:auto;height:40px}
+@media(max-width:700px){#capa h1 img{height:36px}}

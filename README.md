@@ -1,3 +1,5 @@
+<img src="logo/icone.png" alt="Logo do Zort: a letra Z em forma de fósforo aceso" width="120">
+
 # Zort
 
 Histórias interativas em português em que o site sente a história junto com você: a luz, as letras, o som e até o jeito de escolher mudam conforme a emoção.
