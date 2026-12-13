@@ -29,6 +29,17 @@ Na aba **Poemas**, cada verso chega sozinho, com letras, cores, cena e som reagi
 
 Todos estão em domínio público. Os textos foram conferidos no Wikisource, com a ortografia atualizada.
 
+## Perguntas
+
+Na aba **Perguntas**, quatro questionários sobre a vida, sem nota e sem resposta certa. A cena e o texto mudam com o que você responde, e no fim suas palavras voltam numa página só sua. As respostas não são salvas nem enviadas.
+
+| Pergunta | Sobre | A cena |
+|---|---|---|
+| Quatro mil semanas | Tempo | Um dente-de-leão que perde sementes conforme a sua idade |
+| O que você carrega | Peso | Uma subida com pedras na mochila, e a chance de soltar uma |
+| Quando ninguém olha | Verdade | Um espelho que repara em quanto você demora para responder |
+| A ligação que você não fez | Coragem | Um orelhão e uma única ficha |
+
 ## Rodar no seu computador
 
 Abra o `index.html` no navegador. Não há instalação nem dependências: é HTML, CSS e JavaScript puros, com cenas em canvas e todo o som sintetizado na hora. Só as fontes vêm da internet (Google Fonts).
@@ -44,4 +55,5 @@ O formato está explicado no topo de `js/historias.js`. `js/farol.js` é um bom 
 | `js/cenas.js` | Desenha as três primeiras cenas |
 | `js/historias.js` | Três histórias e o guia do formato |
 | `js/poemas.js` | Os poemas, suas cenas e trilhas, e o guia das marcas de emoção |
+| `js/perguntas.js` | Os questionários, suas cenas e as formas de responder |
 | `js/guerra.js`, `js/farol.js`, `js/baile.js` | Uma história completa em cada |

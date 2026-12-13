@@ -10,27 +10,27 @@ const comNome=t=>t.replaceAll('@nome',s.nome||'você');
 
 /* ---------- capa ---------- */
 const capas={};
-const TUDO={...HISTORIAS,...POEMAS};
+const TUDO={...HISTORIAS,...POEMAS,...PERGUNTAS},grupo=h=>h.poema?'poemas':h.pergunta?'perguntas':'historias';
 for(const[k,h]of Object.entries(TUDO)){
   const b=cria('button','painel p-'+k);b.type='button';const cv=cria('canvas'),f=cria('span','ficha'),m=cria('span','meta');
-  f.append(cria('strong','',h.titulo),...(h.poema?[cria('em','',h.poeta)]:[]),cria('span','',h.frase),m);if(h.poema){b.classList.add('ePoema');b.hidden=true}b.append(cv,f);$('#paineis').append(b);
+  f.append(cria('strong','',h.titulo),...(h.poema?[cria('em','',h.poeta)]:[]),cria('span','',h.frase),m);if(h.poema){b.classList.add('ePoema');b.hidden=true}if(h.pergunta)b.classList.add('ePergunta');b.append(cv,f);$('#paineis').append(b);
   capas[k]={b,cv,m,h,c:Cenas.base[k](),quer:{x:.42,y:.74}};
   b.onclick=()=>{Som.liga();abrir(k)};
   b.onpointermove=e=>{const r=b.getBoundingClientRect();capas[k].quer={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};capas[k].dentro=1};
   b.onpointerleave=()=>{capas[k].dentro=0};
 }
-function pintaCapa(){for(const[k,p]of Object.entries(capas)){const f=memoria[k]||[];if(p.h.poema){p.m.replaceChildren(cria('b','',p.h.emocao),f.length?'. Já sentido':'');continue}p.m.replaceChildren(cria('b','',p.h.emocao),` em ${p.h.tempo}`+(f.length?`. ${f.length} de ${p.h.finais} finais`:''));
+function pintaCapa(){for(const[k,p]of Object.entries(capas)){const f=memoria[k]||[];if(p.h.poema){p.m.replaceChildren(cria('b','',p.h.emocao),f.length?'. Já sentido':'');continue}if(p.h.pergunta){p.m.replaceChildren(cria('b','',p.h.emocao),` em ${p.h.tempo}`+(f.length?'. Já respondido':''));continue}p.m.replaceChildren(cria('b','',p.h.emocao),` em ${p.h.tempo}`+(f.length?`. ${f.length} de ${p.h.finais} finais`:''));
   /* a capa lembra o que você fez */
   if(k==='saudade')p.c.vida=f.length?.45:1;if(k==='raiva')p.c.tensao=f.includes('heranca')?.8:0;if(k==='medo')p.c.perto=f.includes('achei')?0:f.length?1:.6}}
 
 /* ---------- desenho ---------- */
-let qs=1,ant=0;const lerp=(o,k,v,f)=>o[k]+=(v-o[k])*(1-(1-f)**qs);
+const lim01=v=>Math.max(0,Math.min(.94,v));let qs=1,ant=0;const lerp=(o,k,v,f)=>o[k]+=(v-o[k])*(1-(1-f)**qs);
 function quadro(ms){const t=ms/1000;qs=Math.min(60,(ms-ant)/16.7);ant=ms;
-  if(id){for(const k in s.a)lerp(s.c,k,s.a[k],k==='lx'||k==='ly'?.22:k==='pressao'?.3:k==='casa'||k==='mx'||k==='my'?.12:k==='sonhos'||k==='astro'?.028:.045);
+  if(id){for(const k in s.a)lerp(s.c,k,s.a[k],k==='lx'||k==='ly'?.22:k==='pressao'?.3:k==='casa'||k==='mx'||k==='my'?.12:k==='sonhos'||k==='astro'||k==='queda'||k==='uma'?.028:k==='toque'?.2:.045);
     if(id==='medo'){Som.p.tensao=s.c.tensao;livro.style.setProperty('--lx',s.c.lx*100+'%');livro.style.setProperty('--ly',s.c.ly*100+'%');livro.style.setProperty('--lr',Math.max(250,Math.min(innerWidth,innerHeight)*.56)*(.25+.75*s.c.on)+'px')}
     if(id==='raiva')Som.p.pressao=s.c.pressao;if(id==='guerra'||id==='farol')Som.p.tensao=s.a.tensao;
     const[g,W,A]=Cenas.ajusta($('#cena'),1.5);Cenas[id](g,W,A,t,s.c,true)}
-  else for(const[k,p]of Object.entries(capas)){if(p.b.hidden)continue;if('mx'in p.c){lerp(p.c,'mx',p.dentro?p.quer.x:.5+Math.sin(t*.6)*.4,.08);lerp(p.c,'my',p.dentro?p.quer.y:.5,.08)}if(k==='tabacaria')lerp(p.c,'sonhos',p.dentro?1:.22,.04);if(k==='autopsi')lerp(p.c,'trem',p.dentro?1:0,.06);if(k==='fanatismo')lerp(p.c,'astro',p.dentro?.9:.2,.05);if(k==='intimos')lerp(p.c,'boca',p.dentro?.8:0,.08);if(k==='fogo')lerp(p.c,'junto',p.dentro?1.2:.2,.05);if(k==='medo'){const q=p.dentro?p.quer:innerWidth<700?{x:.72,y:.55+Math.sin(t*.7)*.06}:{x:.45+Math.sin(t*.5)*.12,y:.68+Math.cos(t*.8)*.05};lerp(p.c,'lx',q.x,.08);lerp(p.c,'ly',q.y,.08)}
+  else for(const[k,p]of Object.entries(capas)){if(p.b.hidden)continue;if('mx'in p.c){lerp(p.c,'mx',p.dentro?p.quer.x:.5+Math.sin(t*.6)*.4,.08);lerp(p.c,'my',p.dentro?p.quer.y:.5,.08)}if(k==='tempo')lerp(p.c,'foi',p.dentro?lim01(p.quer.x):.28,.05);if(k==='bagagem')lerp(p.c,'peso',p.dentro?1:.4,.06);if(k==='espelho')lerp(p.c,'sep',p.dentro?1:.1,.06);if(k==='ligacao'){lerp(p.c,'toque',p.dentro?1:0,.1);lerp(p.c,'voo',p.dentro?1:0,.03);lerp(p.c,'fone',p.dentro?1:.15,.08)}if(k==='tabacaria')lerp(p.c,'sonhos',p.dentro?1:.22,.04);if(k==='autopsi')lerp(p.c,'trem',p.dentro?1:0,.06);if(k==='fanatismo')lerp(p.c,'astro',p.dentro?.9:.2,.05);if(k==='intimos')lerp(p.c,'boca',p.dentro?.8:0,.08);if(k==='fogo')lerp(p.c,'junto',p.dentro?1.2:.2,.05);if(k==='medo'){const q=p.dentro?p.quer:innerWidth<700?{x:.72,y:.55+Math.sin(t*.7)*.06}:{x:.45+Math.sin(t*.5)*.12,y:.68+Math.cos(t*.8)*.05};lerp(p.c,'lx',q.x,.08);lerp(p.c,'ly',q.y,.08)}
     if(k==='raiva')lerp(p.c,'pressao',p.dentro&&!calmo?.6:0,.05);if(k==='saudade')lerp(p.c,'tensao',p.dentro?.6:0,.05);
     const vr=p.cv.getBoundingClientRect();if(vr.right<0||vr.left>innerWidth||vr.bottom<0||vr.top>innerHeight)continue;const[g,W,A]=Cenas.ajusta(p.cv,1.25);if(W&&A)Cenas[k](g,W,A,t,p.c,false)}
   requestAnimationFrame(quadro)}
@@ -111,6 +111,13 @@ const treme=()=>{if(calmo)return;livro.classList.remove('tremor');void livro.off
 const kit={livro,linhas,gesto,achados,cria,botao,segura,relogio,espera,despenca,apaga,treme,ir:q=>ir(q),rolar:()=>rolar(),s:()=>s,vez:()=>ger,livre:()=>!travado};
 const FRASES=[['medo','Eu estou com medo, Lena.'],['volto','Eu volto. Eu prometo.'],['outro','Se eu não voltar, seja feliz com outro.'],['amor','Amo você desde a chuva na estação.']];
 const gestos={
+  /* o que a pessoa respondeu, devolvido numa página só dela */
+  reflexo(){const g=ger,f=memoria[id]=memoria[id]||[];if(!f.length)f.push('lido');guarda();const b=botao('acao','Ler o que você respondeu');gesto.append(b);
+    b.onclick=async e=>{e.stopPropagation();b.disabled=true;linhas.classList.add('fora');await espera(500);if(g!==ger)return;gesto.replaceChildren();linhas.classList.remove('fora');B.classList.add('inteiro');Som.sino(330);
+      const r=H.final(s),ps=r.texto.filter(Boolean),d=cria('div','inteira'),ac=cria('div'),co=botao('','Copiar'),de=botao('','Responder de novo'),sai=botao('','Outras perguntas');de.onclick=()=>abrir(id);sai.onclick=fecha;
+      const corpo=cria('section');corpo.append(cria('h2','',r.titulo),...ps.map(x=>cria('p','estrofe',x)));
+      co.onclick=async()=>{const t=[r.titulo,...ps].join('\n\n');try{await navigator.clipboard.writeText(t);co.textContent='Copiado'}catch{const q=getSelection();q.removeAllRanges();const a=document.createRange();a.selectNodeContents(corpo);q.addRange(a);co.textContent='Texto selecionado'}};
+      ac.append(co,de,sai);d.append(corpo,cria('p','nota','Suas respostas não foram salvas nem enviadas. Elas somem quando você sair daqui.'),ac,cria('p','nota','Se alguma pergunta mexeu demais com você, o CVV conversa de graça, a qualquer hora, pelo telefone 188.'));linhas.replaceChildren(d);texto.scrollTop=0;co.focus({preventScroll:true})}},
   /* depois do último verso, o poema inteiro para reler com calma */
   poema(){const g=ger;$('#auto').hidden=true;let foi=false;const f=memoria[id]=memoria[id]||[];if(!f.length)f.push('lido');guarda();
     const abre=async()=>{if(foi)return;foi=true;clearTimeout(tm);linhas.classList.add('fora');await espera(500);if(g!==ger)return;gesto.replaceChildren();linhas.classList.remove('fora');B.classList.add('inteiro');
@@ -175,26 +182,27 @@ const gestos={
 /* ---------- abrir e fechar ---------- */
 function zera(){ger++;clearTimeout(respiro);$('#auto').hidden=true;if(revela){clearTimeout(revela.tm);revela=null}limpaGesto();limpaGesto=()=>{};travado=true;rachas=[];Cenas.limpa();B.className='';veu.className='';livro.classList.remove('tremor');livro.style.removeProperty('--esc');gesto.style.bottom='';linhas.classList.remove('fora');for(const e of[linhas,gesto,achados,hud])e.replaceChildren();seguir.hidden=true}
 function abrir(k){zera();id=k;H=TUDO[k];const c=Cenas.base[k](),{caiu,...a}=c;s={c,a,v:{},...H.estado()};H.inicia(s);
-  B.dataset.mundo=k;B.classList.toggle('poema',!!H.poema);solo=true;$('#auto').hidden=!H.poema;$('#auto').textContent='Pausar';if(H.dica){const v=ger;setTimeout(()=>{if(v===ger)hud.append(cria('p','toque',H.dica))},2400)}$('#capa').hidden=true;livro.hidden=false;livro.style.animation='none';void livro.offsetWidth;livro.style.animation='';pintaRachas();Som.ambiente(k);
+  B.dataset.mundo=k;B.classList.toggle('poema',!!H.poema);B.classList.toggle('questao',!!H.pergunta);solo=true;$('#auto').hidden=!H.poema;$('#auto').textContent='Pausar';if(H.dica){const v=ger;setTimeout(()=>{if(v===ger)hud.append(cria('p','toque',H.dica))},2400)}$('#capa').hidden=true;livro.hidden=false;livro.style.animation='none';void livro.offsetWidth;livro.style.animation='';pintaRachas();Som.ambiente(k);
   const g=ger;setTimeout(()=>{if(g===ger)ir('inicio')},700)}
 function fecha(){const k=id;zera();id=null;B.dataset.mundo='capa';livro.hidden=true;$('#capa').hidden=false;Som.ambiente('');pintaCapa();$('.p-'+k)?.focus({preventScroll:true})}
 $('#sair').onclick=fecha;
 $('#mudo').onclick=e=>{const m=Som.alternar();e.currentTarget.textContent=m?'Som desligado':'Som ligado'};
 $('#mov').onclick=()=>{calmo=memoria.calmo=!calmo;pintaMov();guarda()};
-livro.addEventListener('click',e=>{if(e.target===seguir||!e.target.closest('button,input,form'))avanca()});
+livro.addEventListener('click',e=>{if(e.target===seguir||!e.target.closest('button,input,form,.inteira'))avanca()});
 livro.addEventListener('pointermove',e=>{if(id&&'mx'in s.a){s.a.mx=e.clientX/innerWidth;s.a.my=e.clientY/innerHeight}if(id!=='medo')return;s.toque=e.pointerType!=='mouse';s.a.lx=e.clientX/innerWidth;s.a.ly=e.clientY/innerHeight-(s.toque?.18:0)});
-addEventListener('keydown',e=>{if(!id||e.target.closest('button,input'))return;if(e.key===' '||e.key==='Enter'){e.preventDefault();avanca()}});
+addEventListener('keydown',e=>{if(!id||e.target.closest('button,input,textarea'))return;if(e.key===' '||e.key==='Enter'){e.preventDefault();avanca()}});
 addEventListener('resize',()=>{if(id)pintaRachas()});
 /* galeria da capa */
 const gal=$('#paineis'),setas=()=>{const m=gal.scrollWidth-gal.clientWidth;$('#andar').hidden=m<8;$('#volta').disabled=gal.scrollLeft<8;$('#vai').disabled=gal.scrollLeft>m-8};
 $('#vai').onclick=()=>gal.scrollBy({left:gal.clientWidth*.7,behavior:'smooth'});$('#volta').onclick=()=>gal.scrollBy({left:-gal.clientWidth*.7,behavior:'smooth'});
 gal.addEventListener('scroll',setas,{passive:true});gal.addEventListener('wheel',e=>{if(innerWidth>700&&!e.ctrlKey&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();gal.scrollLeft+=e.deltaY}},{passive:false});
 new ResizeObserver(setas).observe(gal);
-/* abas: histórias e poemas */
-const aba=n=>{for(const p of Object.values(capas))p.b.hidden=!!p.h.poema!==(n==='poemas');for(const b of document.querySelectorAll('#abas button'))b.setAttribute('aria-pressed',b.dataset.aba===n);gal.scrollTo(0,0);setas()};
-for(const b of document.querySelectorAll('#abas button'))b.onclick=()=>{aba(b.dataset.aba);try{history.replaceState(null,'',b.dataset.aba==='poemas'?'#poemas':'#historias')}catch{}};
-addEventListener('hashchange',()=>{if(!id)aba(location.hash==='#poemas'?'poemas':'historias')});
+/* abas: histórias, poemas e perguntas */
+const daqui=()=>({'#poemas':'poemas','#perguntas':'perguntas'})[location.hash]||'historias';
+const aba=n=>{for(const p of Object.values(capas))p.b.hidden=grupo(p.h)!==n;for(const b of document.querySelectorAll('#abas button'))b.setAttribute('aria-pressed',b.dataset.aba===n);gal.scrollTo(0,0);setas()};
+for(const b of document.querySelectorAll('#abas button'))b.onclick=()=>{aba(b.dataset.aba);try{history.replaceState(null,'','#'+b.dataset.aba)}catch{}};
+addEventListener('hashchange',()=>{if(!id)aba(daqui())});
 $('#auto').onclick=e=>{e.stopPropagation();solo=!solo;e.currentTarget.textContent=solo?'Pausar':'Seguir sozinho';if(solo&&!revela)agenda();else clearTimeout(respiro)};
 window.Zort={s:()=>s,treme};
-pintaCapa();aba(location.hash==='#poemas'?'poemas':'historias');requestAnimationFrame(quadro);
+pintaCapa();aba(daqui());requestAnimationFrame(quadro);
 }

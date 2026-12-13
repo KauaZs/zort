@@ -14,6 +14,7 @@ const trilha=(esc,ms,o={})=>({ac,amb,ruidoBuf,ganho})=>{
   if(o.vento){b=ac.createBufferSource();const q=ac.createBiquadFilter(),l=ac.createOscillator(),lg=ganho(o.vento*.6,ganho(1,amb).gain);q.type='lowpass';q.frequency.value=600;const vg=ganho(o.vento,amb);b.buffer=ruidoBuf;b.loop=true;b.connect(q).connect(vg);l.frequency.value=.16;l.connect(lg);lg.connect(vg.gain);b.start();l.start();os.push(l)}
   const r=rnd(o.s||5);let i=0;const tm=setInterval(()=>{i++;if(r()<(o.dens||.6)){const n=esc[r()*esc.length|0]*(r()<.3?2:1);Som.nota(n,o.dur||2.6,(o.vol||.07)*(1-Som.p.tensao*.4),o.voz||'triangle',amb)}if(i%8===1)Som.nota(esc[0]/2,3.5,.09,'sine',amb)},ms);
   return()=>{clearInterval(tm);os.forEach(w=>w.stop());b?.stop()}};
+Som.trilha=trilha;
 const classe=(...c)=>()=>document.body.classList.add(...c);
 
 /* ---------- AUTOPSICOGRAFIA: máscara de teatro e trem de corda ---------- */
