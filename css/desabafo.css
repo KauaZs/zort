@@ -1,0 +1,26 @@
+/* DESABAFO: uma página escura onde as letras vão embora logo depois de escritas */
+#desabafo{position:absolute;inset:90px 0 0;background:#0b0f0d;overflow:hidden}
+#des-tela{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* a caixa de verdade fica invisível por cima: recebe o teclado, o canvas desenha */
+#des-texto{position:absolute;inset:64px 0 40px;width:100%;height:auto;margin:0;padding:0 24px;border:0;outline:0;resize:none;background:transparent;color:transparent;caret-color:transparent;font:16px/1.5 var(--ui);opacity:0;z-index:1;cursor:text}
+.des-topo{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;padding:10px 16px}
+.des-topo p{margin:0;font-size:15px;opacity:.75}
+.des-modos{display:flex;gap:6px}
+.des-modos button{min-height:44px;padding:0 18px;border:1px solid rgba(241,232,207,.4);border-radius:22px;font:600 15px/1 var(--ui);transition:background .3s,color .3s}
+.des-modos button[aria-pressed=true]{background:#f1e8cf;color:#0b0f0d;border-color:#f1e8cf}
+.des-modos button:focus-visible,#abas button:focus-visible{outline:2px solid #ffb347;outline-offset:2px}
+.des-nota{position:absolute;left:0;right:0;bottom:10px;margin:0;padding:0 16px;text-align:center;font-size:13px;opacity:.6;z-index:2;pointer-events:none}
+#des-fim{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:min(560px,86vw);text-align:center;z-index:2;pointer-events:none;opacity:0;transition:opacity .4s}
+#des-fim.on{opacity:1;transition:opacity 1.8s}
+#des-fim p{margin:0 0 16px}
+#des-fim p:first-child{font:400 clamp(22px,3vw,30px)/1.35 "Fraunces",Georgia,serif}
+#des-fim p+p{font-size:15px;opacity:.75}
+/* com quatro abas, a frase do topo só cabe em telas largas */
+@media(max-width:1360px){#capa header p{display:none}}
+@media(max-width:700px){
+#desabafo{inset:108px 0 0}
+#des-texto{top:58px}
+.des-topo{padding:7px 10px}.des-topo p{display:none}
+.des-modos button{padding:0 16px}
+#abas button{padding:0 2px;font-size:15px}
+}

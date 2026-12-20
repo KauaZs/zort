@@ -24,13 +24,21 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Bricolage+Grotesque:wght@400..800&family=Gloock&family=Syne:wght@500..800&display=swap">
 <link rel="stylesheet" href="css/poemas.css">
 <link rel="stylesheet" href="css/perguntas.css">
+<link rel="stylesheet" href="css/desabafo.css">
 </head>
 <body data-mundo="capa">
 
 <main id="capa">
-  <header><h1><img src="logo/nome-claro.svg" alt="Zort" width="102" height="40"></h1><nav id="abas" aria-label="Coleções"><button type="button" data-aba="historias" aria-pressed="true">Histórias</button><button type="button" data-aba="poemas" aria-pressed="false">Poemas</button><button type="button" data-aba="perguntas" aria-pressed="false">Perguntas</button></nav><p>O que você quer sentir hoje?</p></header>
+  <header><h1><img src="logo/nome-claro.svg" alt="Zort" width="102" height="40"></h1><nav id="abas" aria-label="Coleções"><button type="button" data-aba="historias" aria-pressed="true">Histórias</button><button type="button" data-aba="poemas" aria-pressed="false">Poemas</button><button type="button" data-aba="perguntas" aria-pressed="false">Perguntas</button><button type="button" data-aba="desabafo" aria-pressed="false">Desabafo</button></nav><p>O que você quer sentir hoje?</p></header>
   <div id="paineis"></div>
   <div id="andar" hidden><button id="volta" type="button" aria-label="Anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button id="vai" type="button" aria-label="Próximos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
+  <section id="desabafo" hidden aria-label="Desabafo">
+    <div class="des-topo"><p>Como as palavras vão embora:</p><div class="des-modos" role="group" aria-label="Como as palavras vão embora"><button type="button" data-modo="fogo" aria-pressed="true">Fogo</button><button type="button" data-modo="vento" aria-pressed="false">Vento</button><button type="button" data-modo="chuva" aria-pressed="false">Chuva</button></div></div>
+    <canvas id="des-tela" aria-hidden="true"></canvas>
+    <textarea id="des-texto" aria-label="Escreva seu desabafo. Cada letra some poucos segundos depois de escrita, e nada é guardado." autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="sentences"></textarea>
+    <div id="des-fim" aria-live="polite"></div>
+    <p class="des-nota">Nada do que você escreve é salvo nem enviado.</p>
+  </section>
 </main>
 
 <section id="livro" hidden aria-label="História">
@@ -54,6 +62,7 @@
 <script src="js/baile.js"></script>
 <script src="js/poemas.js"></script>
 <script src="js/perguntas.js"></script>
+<script src="js/desabafo.js"></script>
 <script src="js/motor.js"></script>
 </body>
 </html>

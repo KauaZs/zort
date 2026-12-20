@@ -198,9 +198,9 @@ $('#vai').onclick=()=>gal.scrollBy({left:gal.clientWidth*.7,behavior:'smooth'});
 gal.addEventListener('scroll',setas,{passive:true});gal.addEventListener('wheel',e=>{if(innerWidth>700&&!e.ctrlKey&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();gal.scrollLeft+=e.deltaY}},{passive:false});
 new ResizeObserver(setas).observe(gal);
 /* abas: histórias, poemas e perguntas */
-const daqui=()=>({'#poemas':'poemas','#perguntas':'perguntas'})[location.hash]||'historias';
-const aba=n=>{for(const p of Object.values(capas))p.b.hidden=grupo(p.h)!==n;for(const b of document.querySelectorAll('#abas button'))b.setAttribute('aria-pressed',b.dataset.aba===n);gal.scrollTo(0,0);setas()};
-for(const b of document.querySelectorAll('#abas button'))b.onclick=()=>{aba(b.dataset.aba);try{history.replaceState(null,'','#'+b.dataset.aba)}catch{}};
+const daqui=()=>({'#poemas':'poemas','#perguntas':'perguntas','#desabafo':'desabafo'})[location.hash]||'historias';
+const aba=(n,foco)=>{const des=n==='desabafo';gal.hidden=des;$('#desabafo').hidden=!des;if(des)Desabafo.abre(foco);else Desabafo.fecha();for(const p of Object.values(capas))p.b.hidden=grupo(p.h)!==n;for(const b of document.querySelectorAll('#abas button'))b.setAttribute('aria-pressed',b.dataset.aba===n);gal.scrollTo(0,0);setas()};
+for(const b of document.querySelectorAll('#abas button'))b.onclick=()=>{aba(b.dataset.aba,true);try{history.replaceState(null,'','#'+b.dataset.aba)}catch{}};
 addEventListener('hashchange',()=>{if(!id)aba(daqui())});
 $('#auto').onclick=e=>{e.stopPropagation();solo=!solo;e.currentTarget.textContent=solo?'Pausar':'Seguir sozinho';if(solo&&!revela)agenda();else clearTimeout(respiro)};
 window.Zort={s:()=>s,treme};

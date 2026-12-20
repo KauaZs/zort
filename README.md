@@ -42,6 +42,10 @@ Na aba **Perguntas**, quatro questionários sobre a vida, sem nota e sem respost
 | Quando ninguém olha | Verdade | Um espelho que repara em quanto você demora para responder |
 | A ligação que você não fez | Coragem | Um orelhão e uma única ficha |
 
+## Desabafo
+
+Na aba **Desabafo**, você escreve o que está pesando, e cada letra vai embora poucos segundos depois: queima em brasas, é levada pelo vento ou escorre como chuva. O texto não é salvo nem enviado, nem fica guardado no aparelho.
+
 ## Rodar no seu computador
 
 Abra o `index.html` no navegador. Não há instalação nem dependências: é HTML, CSS e JavaScript puros, com cenas em canvas e todo o som sintetizado na hora. Só as fontes vêm da internet (Google Fonts).
@@ -58,4 +62,5 @@ O formato está explicado no topo de `js/historias.js`. `js/farol.js` é um bom 
 | `js/historias.js` | Três histórias e o guia do formato |
 | `js/poemas.js` | Os poemas, suas cenas e trilhas, e o guia das marcas de emoção |
 | `js/perguntas.js` | Os questionários, suas cenas e as formas de responder |
+| `js/desabafo.js` | A página de desabafo e as três formas de as letras irem embora |
 | `js/guerra.js`, `js/farol.js`, `js/baile.js` | Uma história completa em cada |
